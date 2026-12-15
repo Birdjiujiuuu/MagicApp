@@ -717,4 +717,7 @@
   <data name="Pages_QRCode_Decode_Error_DecodeFailed" xml:space="preserve">
     <value>识别失败：</value>
   </data>
+  <data name="Main_NavView_HexConvert.Content" xml:space="preserve">
+    <value>进制转换</value>
+  </data>
 </root>

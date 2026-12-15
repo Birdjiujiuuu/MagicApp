@@ -227,6 +227,11 @@ namespace MagicApp
                 ContentFrame.Navigate(typeof(TimestampPage), null);
                 NavView.Header = Timestamp.Content;
             }
+            else if (args.InvokedItemContainer == HexConvert)
+            {
+                ContentFrame.Navigate(typeof(HexConvertPage), null);
+                NavView.Header = HexConvert.Content;
+            }
             else if (args.IsSettingsInvoked)
             {
                 ContentFrame.Navigate(typeof(SettingsPage), null);

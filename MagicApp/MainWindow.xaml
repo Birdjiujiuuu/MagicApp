@@ -105,6 +105,11 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Timestamp" x:Uid="Main_NavView_Timestamp" Icon="Clock"/>
+                <NavigationViewItem x:Name="HexConvert" x:Uid="Main_NavView_HexConvert">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7F0;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.MenuItems>
             <Frame x:Name="ContentFrame"/>
         </NavigationView>

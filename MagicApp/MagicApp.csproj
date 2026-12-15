@@ -21,6 +21,7 @@
     <None Remove="Controls\ContentItemControl.xaml" />
     <None Remove="Controls\ReleaseHistoryDialog.xaml" />
     <None Remove="Pages\BilibiliVideoDataPage.xaml" />
+    <None Remove="Pages\HexConvertPage.xaml" />
     <None Remove="Pages\HomePage.xaml" />
     <None Remove="Pages\NoticePage.xaml" />
     <None Remove="Pages\PicturesPage.xaml" />
@@ -58,10 +59,15 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.6901" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
-    <PackageReference Include="System.Management" Version="11.0.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="System.Management" Version="11.0.1" />
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
     <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.17" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\HexConvertPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Controls\ContentItemControl.xaml">
