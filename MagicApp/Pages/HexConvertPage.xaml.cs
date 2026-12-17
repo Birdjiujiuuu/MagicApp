@@ -1,9 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
 using System.Numerics;
 using System.Text;
-using Windows.System;
 
 namespace MagicApp.Pages
 {
@@ -16,6 +14,7 @@ namespace MagicApp.Pages
         {
             InitializeComponent();
             InitBaseComboBoxes();
+            HookBaseEvents();
         }
 
         /// <summary>
@@ -31,20 +30,13 @@ namespace MagicApp.Pages
 
                 for (int i = 2; i <= 36; i++)
                 {
-                    var inputItem = new ComboBoxItem { Content = $"{i}进制", Tag = i };
-                    inputItem.Tapped += (s, args) =>
-                    {
-                        if (!_isSyncing) RbInputCustom.IsChecked = true;
-                    };
-                    CbInputBase.Items.Add(inputItem);
-
-                    var outputItem = new ComboBoxItem { Content = $"{i}进制", Tag = i };
-                    outputItem.Tapped += (s, args) =>
-                    {
-                        if (!_isSyncing) RbOutputCustom.IsChecked = true;
-                    };
-                    CbOutputBase.Items.Add(outputItem);
+                    CbInputBase.Items.Add(new ComboBoxItem { Content = i, Tag = i });
+                    CbOutputBase.Items.Add(new ComboBoxItem { Content = i, Tag = i });
                 }
+
+                // 打开下拉即视为选择自定义进制，避免“选已选项不触发 SelectionChanged”的问题
+                CbInputBase.DropDownOpened += (s, e) => RbInputCustom.IsChecked = true;
+                CbOutputBase.DropDownOpened += (s, e) => RbOutputCustom.IsChecked = true;
 
                 // 默认下拉框显示：输入 10 进制、输出 16 进制
                 CbInputBase.SelectedIndex = 10 - 2;
@@ -56,119 +48,107 @@ namespace MagicApp.Pages
             }
         }
 
-        private void InputCustomRadio_Checked(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// 订阅所有进制单选框的 Checked 事件，切换时重新转换
+        /// </summary>
+        private void HookBaseEvents()
         {
-            if (_isSyncing || CbInputBase == null) return;
-            if (CbInputBase.SelectedIndex < 0)
-            {
-                _isSyncing = true;
-                try
-                {
-                    CbInputBase.SelectedIndex = 10 - 2;
-                }
-                finally
-                {
-                    _isSyncing = false;
-                }
-            }
+            RbInput2.Checked += BaseRadio_Checked;
+            RbInput8.Checked += BaseRadio_Checked;
+            RbInput10.Checked += BaseRadio_Checked;
+            RbInput16.Checked += BaseRadio_Checked;
+            RbInputCustom.Checked += BaseRadio_Checked;
+
+            RbOutput2.Checked += BaseRadio_Checked;
+            RbOutput8.Checked += BaseRadio_Checked;
+            RbOutput10.Checked += BaseRadio_Checked;
+            RbOutput16.Checked += BaseRadio_Checked;
+            RbOutputCustom.Checked += BaseRadio_Checked;
         }
 
-        private void OutputCustomRadio_Checked(object sender, RoutedEventArgs e)
+        private void BaseRadio_Checked(object sender, RoutedEventArgs e)
         {
-            if (_isSyncing || CbOutputBase == null) return;
-            if (CbOutputBase.SelectedIndex < 0)
+            if (_isSyncing || TxtInput == null) return;
+            PerformConvert();
+        }
+
+        private void InputCustomRadio_Checked(object sender, RoutedEventArgs e)
+            => EnsureDefaultSelection(CbInputBase, 10);
+
+        private void OutputCustomRadio_Checked(object sender, RoutedEventArgs e)
+            => EnsureDefaultSelection(CbOutputBase, 16);
+
+        private void EnsureDefaultSelection(ComboBox cb, int defaultBase)
+        {
+            if (_isSyncing || cb == null || cb.SelectedIndex >= 0) return;
+
+            _isSyncing = true;
+            try
             {
-                _isSyncing = true;
-                try
-                {
-                    CbOutputBase.SelectedIndex = 16 - 2;
-                }
-                finally
-                {
-                    _isSyncing = false;
-                }
+                cb.SelectedIndex = defaultBase - 2;
+            }
+            finally
+            {
+                _isSyncing = false;
             }
         }
 
         private void CbInputBase_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_isSyncing || RbInputCustom == null) return;
-            if (CbInputBase.SelectedIndex >= 0)
-            {
-                _isSyncing = true;
-                try
-                {
-                    RbInputCustom.IsChecked = true;
-                }
-                finally
-                {
-                    _isSyncing = false;
-                }
-            }
+            if (CbInputBase.SelectedIndex < 0) return;
+
+            if (RbInputCustom.IsChecked == true)
+                PerformConvert();                // 单选已是自定义，手动转换
+            else
+                RbInputCustom.IsChecked = true;  // 触发 BaseRadio_Checked → PerformConvert
         }
 
         private void CbOutputBase_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_isSyncing || RbOutputCustom == null) return;
-            if (CbOutputBase.SelectedIndex >= 0)
-            {
-                _isSyncing = true;
-                try
-                {
-                    RbOutputCustom.IsChecked = true;
-                }
-                finally
-                {
-                    _isSyncing = false;
-                }
-            }
+            if (CbOutputBase.SelectedIndex < 0) return;
+
+            if (RbOutputCustom.IsChecked == true)
+                PerformConvert();
+            else
+                RbOutputCustom.IsChecked = true;
         }
 
         private int GetSelectedInputBase()
         {
-            // 如果自定义圆框被选中，读取下拉框
             if (RbInputCustom?.IsChecked == true)
-            {
-                if (CbInputBase.SelectedItem is ComboBoxItem item && int.TryParse(item.Tag?.ToString(), out int val))
-                    return val;
-                return 10;
-            }
+                return GetBaseFromComboBox(CbInputBase, 10);
 
-            if (RbInput2?.IsChecked == true) return 2;
-            if (RbInput8?.IsChecked == true) return 8;
-            if (RbInput10?.IsChecked == true) return 10;
-            if (RbInput16?.IsChecked == true) return 16;
-
-            return 10;
+            return GetBaseFromRadios(10, RbInput2, RbInput8, RbInput10, RbInput16);
         }
 
         private int GetSelectedOutputBase()
         {
-            // 如果自定义圆框被选中，读取下拉框
             if (RbOutputCustom?.IsChecked == true)
-            {
-                if (CbOutputBase.SelectedItem is ComboBoxItem item && int.TryParse(item.Tag?.ToString(), out int val))
-                    return val;
-                return 16;
-            }
+                return GetBaseFromComboBox(CbOutputBase, 16);
 
-            if (RbOutput2?.IsChecked == true) return 2;
-            if (RbOutput8?.IsChecked == true) return 8;
-            if (RbOutput10?.IsChecked == true) return 10;
-            if (RbOutput16?.IsChecked == true) return 16;
-
-            return 16;
+            return GetBaseFromRadios(16, RbOutput2, RbOutput8, RbOutput10, RbOutput16);
         }
 
-        private void TxtInput_KeyDown(object sender, KeyRoutedEventArgs e)
+        private static int GetBaseFromComboBox(ComboBox cb, int fallback)
         {
-            if (e.Key == VirtualKey.Enter)
-            {
-                PerformConvert();
-            }
+            if (cb?.SelectedItem is ComboBoxItem item && int.TryParse(item.Tag?.ToString(), out int val))
+                return val;
+            return fallback;
         }
 
-        private void BtnConvert_Click(object sender, RoutedEventArgs e)
+        private static int GetBaseFromRadios(int fallback, params RadioButton[] radios)
+        {
+            foreach (var rb in radios)
+            {
+                if (rb?.IsChecked == true && int.TryParse(rb.Tag?.ToString(), out int val))
+                    return val;
+            }
+            return fallback;
+        }
+
+        private void TxtInput_TextChanged(object sender, TextChangedEventArgs e)
         {
             PerformConvert();
         }
@@ -181,7 +161,6 @@ namespace MagicApp.Pages
             if (string.IsNullOrEmpty(input))
             {
                 TxtResult.Text = string.Empty;
-                ShowStatus("请输入要转换的数值。", InfoBarSeverity.Warning);
                 return;
             }
 
@@ -196,7 +175,7 @@ namespace MagicApp.Pages
                     ? $"0-{fromBase - 1}"
                     : $"0-9, A-{(char)('A' + fromBase - 11)}";
 
-                ShowStatus($"输入无效：包含不符合 {fromBase} 进制 的字符（有效字符：{validChars}）。", InfoBarSeverity.Error);
+                ShowError($"输入无效：包含不符合 {fromBase} 进制 的字符，有效字符为 {validChars}");
                 return;
             }
 
@@ -260,17 +239,10 @@ namespace MagicApp.Pages
             return sb.ToString();
         }
 
-        private void BtnClear_Click(object sender, RoutedEventArgs e)
-        {
-            TxtInput.Text = string.Empty;
-            TxtResult.Text = string.Empty;
-            StatusInfoBar.IsOpen = false;
-        }
-
-        private void ShowStatus(string message, InfoBarSeverity severity)
+        private void ShowError(string message)
         {
             StatusInfoBar.Message = message;
-            StatusInfoBar.Severity = severity;
+            StatusInfoBar.Severity = InfoBarSeverity.Error;
             StatusInfoBar.IsOpen = true;
         }
     }
