@@ -1,7 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Globalization;
-using System.Linq;
 using System.Net.Http;
 using System.Xml.Linq;
 using Windows.ApplicationModel.Resources;

@@ -717,4 +717,58 @@
   <data name="Pages_QRCode_Decode_Error_DecodeFailed" xml:space="preserve">
     <value>Recognition failed:</value>
   </data>
+  <data name="Main_NavView_HexConvert.Content" xml:space="preserve">
+    <value>Convert base</value>
+  </data>
+  <data name="Pages_HexConvert_InputBase.Text" xml:space="preserve">
+    <value>Number base</value>
+  </data>
+  <data name="Pages_HexConvert_InputValue.Text" xml:space="preserve">
+    <value>Input value</value>
+  </data>
+  <data name="Pages_HexConvert_TxtInput.PlaceholderText" xml:space="preserve">
+    <value>Please enter the value to convert</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput2.Content" xml:space="preserve">
+    <value>Base 2</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput16.Content" xml:space="preserve">
+    <value>Base 16</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput10.Content" xml:space="preserve">
+    <value>Base 10</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput8.Content" xml:space="preserve">
+    <value>Base 8</value>
+  </data>
+  <data name="Pages_HexConvert_TextBlockInputBase.Text" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="Pages_HexConvert_OutputBase.Text" xml:space="preserve">
+    <value>Result base</value>
+  </data>
+  <data name="Pages_HexConvert_OutputResult.Text" xml:space="preserve">
+    <value>Conversion result</value>
+  </data>
+  <data name="Pages_HexConvert_TxtResult.PlaceholderText" xml:space="preserve">
+    <value>The conversion result will be displayed here</value>
+  </data>
+  <data name="Pages_HexConvert_TextBlockOutputBase.Text" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput2.Content" xml:space="preserve">
+    <value>Base 2</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput16.Content" xml:space="preserve">
+    <value>Base 16</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput10.Content" xml:space="preserve">
+    <value>Base 10</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput8.Content" xml:space="preserve">
+    <value>Base 8</value>
+  </data>
+  <data name="Pages_HexConvert_Error_InvalidInput" xml:space="preserve">
+    <value>Invalid input: contains characters that are not valid for the selected base. Valid characters for the selected base are</value>
+  </data>
 </root>

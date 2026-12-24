@@ -24,14 +24,14 @@
                         <Grid ColumnSpacing="10" ColumnDefinitions="96,*,*,*,*,Auto">
 
                             <TextBlock Grid.Column="0" 
-                                       Text="数值进制" 
+                                       x:Uid="Pages_HexConvert_InputBase"
                                        Style="{StaticResource BodyStrongTextBlockStyle}"
                                        VerticalAlignment="Center"/>
 
-                            <RadioButton Grid.Column="1" x:Name="RbInput2" Content="2进制" MinWidth="0" GroupName="InputBaseGroup" Tag="2"/>
-                            <RadioButton Grid.Column="2" x:Name="RbInput8" Content="8进制" MinWidth="0" GroupName="InputBaseGroup" Tag="8"/>
-                            <RadioButton Grid.Column="3" x:Name="RbInput10" Content="10进制" MinWidth="0" GroupName="InputBaseGroup" Tag="10" IsChecked="True"/>
-                            <RadioButton Grid.Column="4" x:Name="RbInput16" Content="16进制" MinWidth="0" GroupName="InputBaseGroup" Tag="16"/>
+                            <RadioButton Grid.Column="1" x:Name="RbInput2" x:Uid="Pages_HexConvert_RbInput2" MinWidth="0" GroupName="InputBaseGroup" Tag="2"/>
+                            <RadioButton Grid.Column="2" x:Name="RbInput8" x:Uid="Pages_HexConvert_RbInput8" MinWidth="0" GroupName="InputBaseGroup" Tag="8"/>
+                            <RadioButton Grid.Column="3" x:Name="RbInput10" x:Uid="Pages_HexConvert_RbInput10" MinWidth="0" GroupName="InputBaseGroup" Tag="10" IsChecked="True"/>
+                            <RadioButton Grid.Column="4" x:Name="RbInput16" x:Uid="Pages_HexConvert_RbInput16" MinWidth="0" GroupName="InputBaseGroup" Tag="16"/>
 
                             <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                                 <RadioButton x:Name="RbInputCustom"
@@ -43,7 +43,7 @@
                                 <ComboBox x:Name="CbInputBase"
                                           Width="120"
                                           SelectionChanged="CbInputBase_SelectionChanged"/>
-                                <TextBlock VerticalAlignment="Center" Text="进制"/>
+                                <TextBlock x:Uid="Pages_HexConvert_TextBlockInputBase" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Grid>
 
@@ -53,13 +53,13 @@
                         <Grid ColumnSpacing="10" ColumnDefinitions="96,*">
 
                             <TextBlock Grid.Column="0" 
-                                       Text="输入数值" 
+                                       x:Uid="Pages_HexConvert_InputValue"
                                        Style="{StaticResource BodyStrongTextBlockStyle}"
                                        VerticalAlignment="Center"/>
 
                             <TextBox Grid.Column="1" 
                                      x:Name="TxtInput" 
-                                     PlaceholderText="请输入要转换的数值" 
+                                     x:Uid="Pages_HexConvert_TxtInput"
                                      IsSpellCheckEnabled="False"
                                      TextChanged="TxtInput_TextChanged"/>
                         </Grid>
@@ -79,14 +79,14 @@
                             <Grid ColumnSpacing="10" ColumnDefinitions="96,*,*,*,*,Auto">
 
                                 <TextBlock Grid.Column="0" 
-                                       Text="结果进制" 
+                                       x:Uid="Pages_HexConvert_OutputBase"
                                        Style="{StaticResource BodyStrongTextBlockStyle}"
                                        VerticalAlignment="Center"/>
 
-                                <RadioButton Grid.Column="1" x:Name="RbOutput2" Content="2进制" MinWidth="0" GroupName="OutputBaseGroup" Tag="2"/>
-                                <RadioButton Grid.Column="2" x:Name="RbOutput8" Content="8进制" MinWidth="0" GroupName="OutputBaseGroup" Tag="8"/>
-                                <RadioButton Grid.Column="3" x:Name="RbOutput10" Content="10进制" MinWidth="0" GroupName="OutputBaseGroup" Tag="10"/>
-                                <RadioButton Grid.Column="4" x:Name="RbOutput16" Content="16进制" MinWidth="0" GroupName="OutputBaseGroup" Tag="16" IsChecked="True"/>
+                                <RadioButton Grid.Column="1" x:Name="RbOutput2" x:Uid="Pages_HexConvert_RbOutput2" MinWidth="0" GroupName="OutputBaseGroup" Tag="2"/>
+                                <RadioButton Grid.Column="2" x:Name="RbOutput8" x:Uid="Pages_HexConvert_RbOutput8" MinWidth="0" GroupName="OutputBaseGroup" Tag="8"/>
+                                <RadioButton Grid.Column="3" x:Name="RbOutput10" x:Uid="Pages_HexConvert_RbOutput10" MinWidth="0" GroupName="OutputBaseGroup" Tag="10"/>
+                                <RadioButton Grid.Column="4" x:Name="RbOutput16" x:Uid="Pages_HexConvert_RbOutput16" MinWidth="0" GroupName="OutputBaseGroup" Tag="16" IsChecked="True"/>
 
                                 <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                                     <RadioButton x:Name="RbOutputCustom"
@@ -98,7 +98,7 @@
                                     <ComboBox x:Name="CbOutputBase"
                                           Width="120"
                                           SelectionChanged="CbOutputBase_SelectionChanged"/>
-                                    <TextBlock VerticalAlignment="Center" Text="进制"/>
+                                    <TextBlock x:Uid="Pages_HexConvert_TextBlockOutputBase" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Grid>
 
@@ -108,14 +108,14 @@
                             <Grid ColumnSpacing="10" ColumnDefinitions="96,*">
 
                                 <TextBlock Grid.Column="0" 
-                                       Text="转换结果" 
+                                       x:Uid="Pages_HexConvert_OutputResult"
                                        Style="{StaticResource BodyStrongTextBlockStyle}"
                                        VerticalAlignment="Center"/>
 
                                 <TextBox Grid.Column="1" 
                                      x:Name="TxtResult" 
-                                     IsReadOnly="True"
-                                     PlaceholderText="转换结果将显示在这里"/>
+                                     x:Uid="Pages_HexConvert_TxtResult"
+                                     IsReadOnly="True"/>
                             </Grid>
                         </StackPanel>
                         

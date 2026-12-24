@@ -717,4 +717,58 @@
   <data name="Pages_QRCode_Decode_Error_DecodeFailed" xml:space="preserve">
     <value>识别不了呢：</value>
   </data>
+  <data name="Main_NavView_HexConvert.Content" xml:space="preserve">
+    <value>变换一下进位</value>
+  </data>
+  <data name="Pages_HexConvert_InputBase.Text" xml:space="preserve">
+    <value>数字的进位</value>
+  </data>
+  <data name="Pages_HexConvert_InputValue.Text" xml:space="preserve">
+    <value>填数字</value>
+  </data>
+  <data name="Pages_HexConvert_TxtInput.PlaceholderText" xml:space="preserve">
+    <value>在这里填一下要变换的数字哦</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput2.Content" xml:space="preserve">
+    <value>2进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput16.Content" xml:space="preserve">
+    <value>16进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput10.Content" xml:space="preserve">
+    <value>10进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbInput8.Content" xml:space="preserve">
+    <value>8进位</value>
+  </data>
+  <data name="Pages_HexConvert_TextBlockInputBase.Text" xml:space="preserve">
+    <value>进位</value>
+  </data>
+  <data name="Pages_HexConvert_OutputBase.Text" xml:space="preserve">
+    <value>结果进位</value>
+  </data>
+  <data name="Pages_HexConvert_OutputResult.Text" xml:space="preserve">
+    <value>变换结果</value>
+  </data>
+  <data name="Pages_HexConvert_TxtResult.PlaceholderText" xml:space="preserve">
+    <value>变换完在这里看</value>
+  </data>
+  <data name="Pages_HexConvert_TextBlockOutputBase.Text" xml:space="preserve">
+    <value>进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput2.Content" xml:space="preserve">
+    <value>2进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput16.Content" xml:space="preserve">
+    <value>16进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput10.Content" xml:space="preserve">
+    <value>10进位</value>
+  </data>
+  <data name="Pages_HexConvert_RbOutput8.Content" xml:space="preserve">
+    <value>8进位</value>
+  </data>
+  <data name="Pages_HexConvert_Error_InvalidInput" xml:space="preserve">
+    <value>你填的不行哦：里面有不是你选的进位的东西，你选的进位可以填</value>
+  </data>
 </root>

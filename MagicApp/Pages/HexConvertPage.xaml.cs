@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Numerics;
 using System.Text;
+using Windows.ApplicationModel.Resources;
 
 namespace MagicApp.Pages
 {
@@ -9,6 +10,7 @@ namespace MagicApp.Pages
     {
         private bool _isSyncing = false;
         private const string Base36Chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        private static readonly ResourceLoader _resourceLoader = ResourceLoader.GetForViewIndependentUse();
 
         public HexConvertPage()
         {
@@ -17,9 +19,7 @@ namespace MagicApp.Pages
             HookBaseEvents();
         }
 
-        /// <summary>
-        /// 初始化 2-36 进制下拉框，并设置默认显示值（不改变默认单选框）
-        /// </summary>
+        // 初始化 2-36 进制下拉框，并设置默认显示值
         private void InitBaseComboBoxes()
         {
             _isSyncing = true;
@@ -34,7 +34,7 @@ namespace MagicApp.Pages
                     CbOutputBase.Items.Add(new ComboBoxItem { Content = i, Tag = i });
                 }
 
-                // 打开下拉即视为选择自定义进制，避免“选已选项不触发 SelectionChanged”的问题
+                // 打开下拉即视为选择自定义进制
                 CbInputBase.DropDownOpened += (s, e) => RbInputCustom.IsChecked = true;
                 CbOutputBase.DropDownOpened += (s, e) => RbOutputCustom.IsChecked = true;
 
@@ -48,9 +48,7 @@ namespace MagicApp.Pages
             }
         }
 
-        /// <summary>
-        /// 订阅所有进制单选框的 Checked 事件，切换时重新转换
-        /// </summary>
+        // 订阅所有进制单选框的 Checked 事件，切换时重新转换
         private void HookBaseEvents()
         {
             RbInput2.Checked += BaseRadio_Checked;
@@ -78,6 +76,7 @@ namespace MagicApp.Pages
         private void OutputCustomRadio_Checked(object sender, RoutedEventArgs e)
             => EnsureDefaultSelection(CbOutputBase, 16);
 
+        // 确保自定义进制下拉框有默认选择值，避免 SelectedIndex 为 -1 导致转换失败
         private void EnsureDefaultSelection(ComboBox cb, int defaultBase)
         {
             if (_isSyncing || cb == null || cb.SelectedIndex >= 0) return;
@@ -93,6 +92,7 @@ namespace MagicApp.Pages
             }
         }
 
+        // 输入下拉框选择改变时的处理
         private void CbInputBase_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_isSyncing || RbInputCustom == null) return;
@@ -104,6 +104,7 @@ namespace MagicApp.Pages
                 RbInputCustom.IsChecked = true;  // 触发 BaseRadio_Checked → PerformConvert
         }
 
+        // 输出下拉框选择改变时的处理
         private void CbOutputBase_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_isSyncing || RbOutputCustom == null) return;
@@ -153,6 +154,7 @@ namespace MagicApp.Pages
             PerformConvert();
         }
 
+        // 执行进制转换核心逻辑
         private void PerformConvert()
         {
             StatusInfoBar.IsOpen = false;
@@ -175,13 +177,14 @@ namespace MagicApp.Pages
                     ? $"0-{fromBase - 1}"
                     : $"0-9, A-{(char)('A' + fromBase - 11)}";
 
-                ShowError($"输入无效：包含不符合 {fromBase} 进制 的字符，有效字符为 {validChars}");
+                ShowError(_resourceLoader.GetString("Pages_HexConvert_Error_InvalidInput") + $" {validChars}");
                 return;
             }
 
             TxtResult.Text = ConvertFromBigInteger(number, toBase);
         }
 
+        // 将任意进制字符串解析为 BigInteger，支持负数和正数
         private bool TryParseToBigInteger(string input, int fromBase, out BigInteger result)
         {
             result = BigInteger.Zero;
@@ -219,6 +222,7 @@ namespace MagicApp.Pages
             return true;
         }
 
+        // 将 BigInteger 转换为任意进制字符串，支持负数和正数
         private string ConvertFromBigInteger(BigInteger value, int toBase)
         {
             if (value == 0) return "0";
